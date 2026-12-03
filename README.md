@@ -1,5 +1,7 @@
 ## 我的实践成果：Stewie 桌面宠物
 
+**[在线体验 Stewie Demo](https://hantongqing.github.io/hatch-pet/)**
+
 我使用本仓库内的 hatch-pet 工作流制作了 Stewie 桌面宠物，包含九种动作、57 帧、透明动画图集、离线预览页和格式验证记录。
 
 **[查看 Stewie 桌面宠物作品与文件](examples/stewie-desktop-pet/)**
