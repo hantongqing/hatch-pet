@@ -1,3 +1,13 @@
+## 我的实践成果：Stewie 桌面宠物
+
+我使用本仓库内的 hatch-pet 工作流制作了 Stewie 桌面宠物，包含九种动作、57 帧、透明动画图集、离线预览页和格式验证记录。
+
+**[查看 Stewie 桌面宠物作品与文件](examples/stewie-desktop-pet/)**
+
+官方技能库文件保留在下方及 skills/ 目录中；本次实践使用的 [hatch-pet 技能](skills/.curated/hatch-pet/) 可直接查看。
+
+---
+
 > [!IMPORTANT]
 > **This repository is deprecated.** For current Codex skill and plugin examples, use the [OpenAI Plugins repository](https://github.com/openai/plugins). If you want to add your own skills to Codex, follow the [Build plugins](https://developers.openai.com/codex/plugins/build) guide, which includes instructions for creating a skill-only plugin.
 

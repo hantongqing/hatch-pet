@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stewie · 桌面宠物</title>
+<style>
+:root{color-scheme:light;--ink:#22211f;--muted:#79776e;--line:#e4dfd2;--paper:#faf7ee}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:1050px;margin:auto;padding:64px 28px}small{color:var(--muted);letter-spacing:1px}h1{font-size:42px;letter-spacing:-1.5px;margin:10px 0}p{color:var(--muted)}
+.hero{display:flex;align-items:center;gap:40px;padding:20px 0 44px;border-bottom:1px solid var(--line)}.hero>div{flex:1}.stage{width:320px;height:300px;border-radius:28px;background:#f0e8d5;position:relative;overflow:hidden}
+#pet{width:192px;height:208px;position:absolute;left:64px;top:40px;cursor:grab;touch-action:none;user-select:none}#pet:active{cursor:grabbing}
+.hint{position:absolute;bottom:15px;width:100%;text-align:center;color:#92876d;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fffdf8;text-align:center;cursor:pointer;color:var(--ink);font:inherit;transition:background .2s}.card:hover{background:#f4edde}.card[aria-pressed=true]{border-color:#aa8c58;background:#f4edde}.card img{width:144px;height:156px;object-fit:contain;display:block;margin:auto}.card strong{display:block;margin:12px 0 2px}.card span{font-size:12px;color:var(--muted)}
+.steps{padding:24px 28px;background:#f0e8d5;border-radius:18px}.steps h2{font-size:19px;margin:0 0 12px}.steps ol{margin:0;padding-left:20px}code{font-size:13px}footer{padding-top:28px;font-size:12px;color:var(--muted)}@media(max-width:700px){main{padding:28px 18px}.hero{flex-direction:column;align-items:start;gap:20px}.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:34px}.stage{width:100%}}
+</style>
+<main>
+<small>YOUR LITTLE COMPANION</small>
+<div class="hero"><div><h1>Stewie，来陪你工作。</h1><p>黄色上衣、红色背带裤，还有那副小小的得意表情。</p><p>点击动作看动画，也可以拖动右侧的他。</p><small>已确认造型素材动画版 · 9 种动作 · 57 帧</small></div><div class="stage"><img id="pet" draggable="false" src="animations/idle.gif" alt="Stewie 待机眨眼"><div class="hint">拖着他，换一个位置</div></div></div>
+<div class="grid" id="grid"></div>
+<section class="steps"><h2>在 Codex 中启用</h2><ol><li>宠物文件已安装到 <code>~/.codex/pets/stewie/</code>。</li><li>打开设置里的「Pets / 宠物」，点「Refresh / 刷新」，选择「Stewie」。</li><li>在聊天框输入 <code>/pet</code>，显示或隐藏桌面宠物。</li></ol><p>此页面是动作预览。应用中的启用状态仍需在设置中确认。</p></section>
+<footer>Stewie Griffin / Family Guy 角色同人作品。此版使用你确认的角色素材制作切片与骨骼动画；脸型、发丝和五官保留自素材，袖口与连接处做了动画修整。所有预览素材均在本文件夹中，可离线查看。</footer>
+</main>
+<script>
+const states=[['idle','待机','安静陪伴，偶尔眨眼'],['running-right','向右跑','拖动时迈开小步子'],['running-left','向左跑','换个方向继续走'],['waving','挥手','给你打个招呼'],['jumping','跳跃','轻轻一跃'],['failed','失落','遇到问题，垂下头'],['waiting','等待你','摊开手，等你回应'],['running','思考','托着下巴努力想'],['review','检查','抱起手臂，认真打量']];
+const grid=document.getElementById('grid'),pet=document.getElementById('pet');
+states.forEach(([id,name,description],i)=>{const button=document.createElement('button');button.className='card';button.setAttribute('aria-pressed',String(i===0));button.innerHTML=`<img src="animations/${id}.gif" alt="${name}"><strong>${name}</strong><span>${description}</span>`;button.onclick=()=>{document.querySelectorAll('.card').forEach(b=>b.setAttribute('aria-pressed','false'));button.setAttribute('aria-pressed','true');pet.src=`animations/${id}.gif`;pet.alt=`Stewie ${name}`;};grid.append(button);});
+let drag=null;pet.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,left:pet.offsetLeft,top:pet.offsetTop};pet.setPointerCapture(e.pointerId);};pet.onpointermove=e=>{if(!drag)return;const parent=pet.parentElement;pet.style.left=Math.max(0,Math.min(parent.clientWidth-192,drag.left+e.clientX-drag.x))+'px';pet.style.top=Math.max(0,Math.min(parent.clientHeight-208,drag.top+e.clientY-drag.y))+'px';};pet.onpointerup=()=>drag=null;pet.onpointercancel=()=>drag=null;
+</script>
+</html>
